@@ -1,0 +1,14 @@
+{
+  "name": "macizo-ssh_host_keys",
+  "version": "0.1.0",
+  "author": "Eduardo Hasbun",
+  "summary": "CIS-compliant SSH host key permission enforcement via a custom type/provider",
+  "license": "Apache-2.0",
+  "source": "https://github.com/macizo/puppet-ssh_host_keys",
+  "project_page": "https://github.com/macizo/puppet-ssh_host_keys",
+  "issues_url": "https://github.com/macizo/puppet-ssh_host_keys/issues",
+  "dependencies": [],
+  "requirements": [
+    { "name": "puppet", "version_requirement": ">= 7.0.0 < 9.0.0" }
+  ]
+}
