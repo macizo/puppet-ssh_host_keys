@@ -1,0 +1,7 @@
+vendor/
+.bundle/
+Gemfile.lock
+spec/fixtures/
+pkg/
+.rspec_status
+*.swp
