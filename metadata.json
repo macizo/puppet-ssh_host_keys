@@ -8,6 +8,15 @@
   "project_page": "https://github.com/macizo/puppet-ssh_host_keys",
   "issues_url": "https://github.com/macizo/puppet-ssh_host_keys/issues",
   "dependencies": [],
+  "operatingsystem_support": [
+    { "operatingsystem": "Debian", "operatingsystemrelease": ["11", "12", "13"] },
+    { "operatingsystem": "Ubuntu", "operatingsystemrelease": ["20.04", "22.04", "24.04"] },
+    { "operatingsystem": "RedHat", "operatingsystemrelease": ["8", "9"] },
+    { "operatingsystem": "CentOS", "operatingsystemrelease": ["8", "9"] },
+    { "operatingsystem": "Rocky", "operatingsystemrelease": ["8", "9"] },
+    { "operatingsystem": "AlmaLinux", "operatingsystemrelease": ["8", "9"] },
+    { "operatingsystem": "SLES", "operatingsystemrelease": ["15"] }
+  ],
   "requirements": [
     { "name": "puppet", "version_requirement": ">= 7.0.0 < 9.0.0" }
   ]
