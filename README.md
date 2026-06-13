@@ -5,16 +5,17 @@ CIS-compliant SSH host key permission enforcement for Puppet on any Linux system
 ## The problem
 
 CIS Benchmarks across all major Linux distributions require SSH host key files
-to have specific permissions and ownership:
+to have specific permissions and ownership. The requirement is identical on all
+Linux systems — only the control number varies between benchmark versions and
+distros:
 
-| CIS Control | Requirement |
-|---|---|
-| CIS RHEL/CentOS 5.2.1 | Ensure permissions on SSH public host key files are configured |
-| CIS RHEL/CentOS 5.2.2 | Ensure permissions on SSH private host key files are configured |
-| CIS Debian/Ubuntu 5.2.1 | Ensure permissions on SSH public host key files are configured |
-| CIS Debian/Ubuntu 5.2.2 | Ensure permissions on SSH private host key files are configured |
+| Benchmark | Public key control | Private key control |
+|---|---|---|
+| CIS Debian/Ubuntu | ~5.2.1 | ~5.2.2 |
+| CIS RHEL/CentOS/Rocky | ~5.2.1 | ~5.2.2 |
+| CIS SUSE | ~5.2.1 | ~5.2.2 |
 
-Specifically:
+Regardless of numbering, the requirement is always:
 - Private keys (`ssh_host_*_key`) must be `0600 root:root`
 - Public keys (`ssh_host_*_key.pub`) must be `0644 root:root`
 
