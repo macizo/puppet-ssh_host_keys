@@ -60,6 +60,19 @@ Any POSIX Linux system running Puppet 7 or 8:
 - RHEL / CentOS / Rocky / AlmaLinux
 - SUSE / openSUSE
 
+## Learning resource
+
+This module is intentionally minimal — no dependencies, no helper libraries,
+plain Ruby. If you want to understand how Puppet custom type/provider pairs
+work, this is a good place to start:
+
+- [`lib/puppet/type/ssh_host_keys.rb`](lib/puppet/type/ssh_host_keys.rb) — defines the resource interface
+- [`lib/puppet/provider/ssh_host_keys/posix.rb`](lib/puppet/provider/ssh_host_keys/posix.rb) — getter, setter, `@scan` memoization
+- [`spec/unit/puppet/provider/ssh_host_keys/posix_spec.rb`](spec/unit/puppet/provider/ssh_host_keys/posix_spec.rb) — unit tests that describe the behaviour
+
+The pattern here (single `Dir.glob` walk, offender list, remediate only what's
+wrong) applies to any CIS control that checks filesystem state.
+
 ## Development
 
 ```bash
