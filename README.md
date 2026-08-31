@@ -31,11 +31,24 @@ Works on any POSIX-compliant Linux system — no OS-specific code.
 
 ## Usage
 
-```puppet
-# Standard case - all defaults are CIS-compliant
-ssh_host_keys { '/etc/ssh': }
+The common case — one host-key directory with CIS-default ownership — can
+just be included:
 
-# Custom path or ownership
+```puppet
+include ssh_host_keys
+```
+
+For a custom path or ownership, either set the class parameters or declare
+the resource type directly:
+
+```puppet
+class { 'ssh_host_keys':
+  path  => '/usr/local/etc/ssh',
+  owner => 'root',
+  group => 'root',
+}
+
+# Equivalent, or for multiple directories on one node
 ssh_host_keys { '/usr/local/etc/ssh':
   owner => 'root',
   group => 'root',
